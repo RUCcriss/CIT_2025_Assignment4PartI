@@ -8,19 +8,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Assignment4
 {
-        public class AppDbContext : DbContext
-    {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-        public DbSet<Order> Orders { get; set; }
-        public DbSet<OrderDetail> OrderDetails { get; set; }
-        public DbSet<Product> Products { get; set; }
-        public DbSet<Category> Categories { get; set; }
-    }
     public class DataService
     {
-
+        public List<Category> GetCategories()
+        {
+            using var db = new NorthwindContext();
+            return db.Categories
+                     .OrderBy(c => c.Id)
+                     .ToList();
+        }
     }
+
     public class Order
     {
         public int OrderId { get; set; }
@@ -51,17 +50,19 @@ namespace Assignment4
         public Product Product { get; set; }
     }
 
-    public class Product
+public class Product
     {
-        public int ProductId { get; set; }
-        public string ProductName { get; set; }
+
+        public int Id { get; set; }
+        public string Name { get; set; }
         public int? SupplierId { get; set; }
         public int? CategoryId { get; set; }
         public string QuantityPerUnit { get; set; }
-        public int UnitPrice { get; set; }
+        public double UnitPrice { get; set; }
         public int UnitsInStock { get; set; }
 
         public Category Category { get; set; }
+        public string CategoryName { get; set; }
     }
 
     public class Category
