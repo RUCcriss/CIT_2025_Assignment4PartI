@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdoExample", "AdoExample\AdoExample.csproj", "{4496B36F-B9C5-499C-AD74-44D29C1275BB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EfExample", "EfExample\EfExample.csproj", "{CBA86C08-97AB-4EDE-AA35-22015DAAC336}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4496B36F-B9C5-499C-AD74-44D29C1275BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4496B36F-B9C5-499C-AD74-44D29C1275BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4496B36F-B9C5-499C-AD74-44D29C1275BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4496B36F-B9C5-499C-AD74-44D29C1275BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CBA86C08-97AB-4EDE-AA35-22015DAAC336}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CBA86C08-97AB-4EDE-AA35-22015DAAC336}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CBA86C08-97AB-4EDE-AA35-22015DAAC336}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CBA86C08-97AB-4EDE-AA35-22015DAAC336}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {56874DC1-1CCA-4AC3-9217-C72E8D5CF7A4}
+	EndGlobalSection
+EndGlobal
