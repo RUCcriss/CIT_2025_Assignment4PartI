@@ -13,7 +13,7 @@ namespace Assignment4
     {
         public List<Category> GetCategories()
         {
-            using var db = new NorthwindContext();
+            var db = new NorthwindContext();
             return db.Categories
                      .OrderBy(c => c.Id)
                      .ToList();
