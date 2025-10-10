@@ -7,7 +7,7 @@ namespace Assignment4.Tests
     public class DataServiceTests
     {
         /* Categories */
-/*
+
         [Fact]
         public void Category_Object_HasIdNameAndDescription()
         {
@@ -16,7 +16,7 @@ namespace Assignment4.Tests
             Assert.Null(category.Name);
             Assert.Null(category.Description);
         }
-
+/*
         [Fact]
         public void GetAllCategories_NoArgument_ReturnsAllCategories()
         {
@@ -46,7 +46,7 @@ namespace Assignment4.Tests
             // cleanup
             service.DeleteCategory(category.Id);
         }
-
+/*
         [Fact]
         public void DeleteCategory_ValidId_RemoveTheCategory()
         {
