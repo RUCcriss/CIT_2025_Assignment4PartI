@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -33,4 +35,6 @@ public class NorthwindContext : DbContext
         modelBuilder.Entity<Product>().Property(x => x.CategoryId).HasColumnName("categoryid");
 
     }
+
+    private record DbConfig(string Host, string Database, string User, string Password);
 }
