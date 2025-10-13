@@ -79,19 +79,44 @@ namespace Assignment4
         public List<Product> GetProducts()
         {
             var db = new NorthwindContext();
-            return db.Products
-                     .Include(p => p.Category)
-                     .OrderBy(p => p.Id)
-                     .ToList();
+            var products = db.Products
+                             .Include(p => p.Category)
+                             .OrderBy(p => p.Id)
+                             .ToList();
+
+            foreach (var p in products)
+                p.CategoryName = p.Category?.Name;
+
+            return products;
         }
 
         public Product GetProduct(int id)
         {
             var db = new NorthwindContext();
-            return db.Products
-                     .Include(p => p.Category)
-                     .Where(p => p.Id == id)
-                     .FirstOrDefault();
+            var product = db.Products
+                            .Include(p => p.Category)
+                            .Where(p => p.Id == id)
+                            .FirstOrDefault();
+
+            if (product != null)
+                product.CategoryName = product.Category?.Name;
+
+            return product;
+        }
+
+        public List<Product> GetProductByCategory(int categoryId)
+        {
+            var db = new NorthwindContext();
+            var products = db.Products
+                             .Include(p => p.Category)
+                             .Where(p => p.CategoryId == categoryId)
+                             .OrderBy(p => p.Id)
+                             .ToList();
+
+            foreach (var p in products)
+                p.CategoryName = p.Category?.Name;
+
+            return products;
         }
 
     }
@@ -129,7 +154,7 @@ namespace Assignment4
     public class Product
     {
 
-       public int Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
         public int? SupplierId { get; set; }
         public int? CategoryId { get; set; }

@@ -94,7 +94,6 @@ namespace Assignment4.Tests
         }
 
 
-
         /* products */
 
         [Fact]
@@ -116,7 +115,7 @@ namespace Assignment4.Tests
             Assert.Equal("Chai", product.Name);
             Assert.Equal("Beverages", product.Category.Name);
         }
-/*
+
         [Fact]
         public void GetProductsByCategory_ValidId_ReturnsProductWithCategory()
         {
@@ -125,7 +124,7 @@ namespace Assignment4.Tests
             Assert.Equal(12, products.Count);
             Assert.Equal("Chai", products.First().Name);
             Assert.Equal("Beverages", products.First().CategoryName);
-            Assert.Equal("Lakkalik��ri", products.Last().Name);
+            Assert.Equal("Lakkalikööri", products.Last().Name);
         }
 
         [Fact]
@@ -134,13 +133,13 @@ namespace Assignment4.Tests
             var service = new DataService();
             var products = service.GetProductByName("em");
             Assert.Equal(4, products.Count);
-            Assert.Equal("NuNuCa Nu�-Nougat-Creme", products.First().ProductName);
+            Assert.Equal("NuNuCa Nuß-Nougat-Creme", products.First().ProductName);
             Assert.Equal("Flotemysost", products.Last().ProductName);
         }
-*/
+
         /* orders */
-/*
-        [Fact]
+
+/*         [Fact]
         public void Order_Object_HasIdDatesAndOrderDetails()
         {
             var order = new Order();
@@ -170,7 +169,7 @@ namespace Assignment4.Tests
             Assert.Equal(830, orders.Count);
         }
 
-*/
+/*
         /* orderdetails */
 /*
         [Fact]
@@ -207,7 +206,6 @@ namespace Assignment4.Tests
             Assert.Equal(21, orderDetails.First().UnitPrice);
             Assert.Equal(3, orderDetails.First().Quantity);
         }
-*/
-    }
-
+        */
+    } 
 }
