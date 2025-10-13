@@ -12,7 +12,10 @@ public class NorthwindContext : DbContext
     {
         optionsBuilder.LogTo(Console.WriteLine, Microsoft.Extensions.Logging.LogLevel.Information);
         optionsBuilder.EnableSensitiveDataLogging();
-        optionsBuilder.UseNpgsql("host=localhost;db=northwind;uid=postgres;pwd=Zeefrom!");
+        var json = File.ReadAllText("dbconfig.json");
+        var cfg = JsonSerializer.Deserialize<DbConfig>(json)!;
+        var conn = $"Host={cfg.Host};Database={cfg.Database};Username={cfg.User};Password={cfg.Password}";
+        optionsBuilder.UseNpgsql(conn);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

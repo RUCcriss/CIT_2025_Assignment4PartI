@@ -9,7 +9,7 @@
 *.user
 *.userosscache
 *.sln.docstates
-
+dbconfig.json
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
