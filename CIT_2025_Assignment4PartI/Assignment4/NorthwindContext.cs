@@ -34,6 +34,15 @@ public class NorthwindContext : DbContext
         modelBuilder.Entity<Product>().Property(x => x.UnitPrice).HasColumnName("unitprice");
         modelBuilder.Entity<Product>().Property(x => x.CategoryId).HasColumnName("categoryid");
 
+        modelBuilder.Entity<Product>().Property(x => x.SupplierId).HasColumnName("supplierid");
+        modelBuilder.Entity<Product>().Property(x => x.QuantityPerUnit).HasColumnName("quantityperunit");
+        modelBuilder.Entity<Product>().Property(x => x.UnitsInStock).HasColumnName("unitsinstock");
+
+        modelBuilder.Entity<Product>()
+            .HasOne(p => p.Category)
+            .WithMany()
+            .HasForeignKey(p => p.CategoryId)
+            .HasPrincipalKey(c => c.Id);
     }
 
     private record DbConfig(string Host, string Database, string User, string Password);

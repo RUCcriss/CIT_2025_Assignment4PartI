@@ -34,7 +34,7 @@ namespace Assignment4.Tests
             var category = service.GetCategory(1);
             Assert.Equal("Beverages", category.Name);
         }
-/*
+
         [Fact]
         public void CreateCategory_ValidData_CreteCategoryAndRetunsNewObject()
         {
@@ -47,7 +47,7 @@ namespace Assignment4.Tests
             // cleanup
             service.DeleteCategory(category.Id);
         }
-/*
+
         [Fact]
         public void DeleteCategory_ValidId_RemoveTheCategory()
         {
@@ -94,9 +94,9 @@ namespace Assignment4.Tests
         }
 
 
-*/
+
         /* products */
-/*
+
         [Fact]
         public void Product_Object_HasIdNameUnitPriceQuantityPerUnitAndUnitsInStock()
         {
@@ -116,7 +116,7 @@ namespace Assignment4.Tests
             Assert.Equal("Chai", product.Name);
             Assert.Equal("Beverages", product.Category.Name);
         }
-
+/*
         [Fact]
         public void GetProductsByCategory_ValidId_ReturnsProductWithCategory()
         {

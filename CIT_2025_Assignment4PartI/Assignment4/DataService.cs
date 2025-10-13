@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Assignment4
 {
@@ -18,6 +19,81 @@ namespace Assignment4
                      .OrderBy(c => c.Id)
                      .ToList();
         }
+
+        //GetCategory takes an int and returns a Category object
+        public Category GetCategory(int id)
+        {
+            var db = new NorthwindContext();
+            return db.Categories
+                     .Where(c => c.Id == id)
+                     .FirstOrDefault();
+        }
+
+        public Category CreateCategory(string name, string description)
+        {
+            var db = new NorthwindContext();
+            var nextId = db.Categories.Any() ? db.Categories.Max(c => c.Id) + 1 : 1;
+
+            var category = new Category
+            {
+                Id = nextId,
+                Name = name,
+                Description = description
+            };
+            db.Categories.Add(category);
+            db.SaveChanges();
+            return category;
+        }
+
+        public bool DeleteCategory(int id)
+        {
+            var db = new NorthwindContext();
+            var category = db.Categories
+                             .Where(c => c.Id == id)
+                             .FirstOrDefault();
+            if (category == null)
+            {
+                return false;
+            }
+            db.Categories.Remove(category);
+            db.SaveChanges();
+            return true;
+        }
+
+        public bool UpdateCategory(int id, string name, string description)
+        {
+            var db = new NorthwindContext();
+            var category = db.Categories
+                             .Where(c => c.Id == id)
+                             .FirstOrDefault();
+            if (category == null)
+            {
+                return false;
+            }
+            category.Name = name;
+            category.Description = description;
+            db.SaveChanges();
+            return true;
+        }
+
+        public List<Product> GetProducts()
+        {
+            var db = new NorthwindContext();
+            return db.Products
+                     .Include(p => p.Category)
+                     .OrderBy(p => p.Id)
+                     .ToList();
+        }
+
+        public Product GetProduct(int id)
+        {
+            var db = new NorthwindContext();
+            return db.Products
+                     .Include(p => p.Category)
+                     .Where(p => p.Id == id)
+                     .FirstOrDefault();
+        }
+
     }
 
     public class Order
@@ -50,10 +126,10 @@ namespace Assignment4
         public Product Product { get; set; }
     }
 
-public class Product
+    public class Product
     {
 
-        public int Id { get; set; }
+       public int Id { get; set; }
         public string Name { get; set; }
         public int? SupplierId { get; set; }
         public int? CategoryId { get; set; }
@@ -62,6 +138,7 @@ public class Product
         public int UnitsInStock { get; set; }
 
         public Category Category { get; set; }
+        [NotMapped]
         public string CategoryName { get; set; }
     }
 
