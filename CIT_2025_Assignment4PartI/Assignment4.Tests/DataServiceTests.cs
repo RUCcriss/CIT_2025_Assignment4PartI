@@ -139,7 +139,7 @@ namespace Assignment4.Tests
 
         /* orders */
 
-/*         [Fact]
+     [Fact]
         public void Order_Object_HasIdDatesAndOrderDetails()
         {
             var order = new Order();
@@ -150,7 +150,7 @@ namespace Assignment4.Tests
             Assert.Null(order.ShipName);
             Assert.Null(order.ShipCity);
         }
-
+   
         [Fact]
         public void GetOrder_ValidId_ReturnsCompleteOrder()
         {
@@ -160,7 +160,7 @@ namespace Assignment4.Tests
             Assert.Equal("Queso Cabrales", order.OrderDetails.First().Product.Name);
             Assert.Equal("Dairy Products", order.OrderDetails.First().Product.Category.Name);
         }
-
+/* 
         [Fact]
         public void GetOrders()
         {

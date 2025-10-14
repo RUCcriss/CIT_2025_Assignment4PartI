@@ -104,6 +104,7 @@ namespace Assignment4
             return product;
         }
 
+
         public List<Product> GetProductByCategory(int categoryId)
         {
             var db = new NorthwindContext();
@@ -119,15 +120,30 @@ namespace Assignment4
             return products;
         }
 
+        public List<Product> GetProductByName(string nameSubstring)
+        {
+            var db = new NorthwindContext();
+            var products = db.Products
+                             .Include(p => p.Category)
+                             .Where(p => p.Name.ToLower().Contains(nameSubstring.ToLower()))
+                             .OrderBy(p => p.Id)
+                             .ToList();
+
+            foreach (var p in products)
+                p.CategoryName = p.Category?.Name;
+
+            return products;
+        }
+
     }
 
     public class Order
     {
-        public int OrderId { get; set; }
+        public int Id { get; set; }
         public string CustomerId { get; set; }
         public int? EmployeeId { get; set; }
-        public DateTime? OrderDate { get; set; }
-        public DateTime? RequiredDate { get; set; }
+        public DateTime Date { get; set; }
+        public DateTime Required { get; set; }
         public DateTime? ShippedDate { get; set; }
         public int Freight { get; set; }
         public string ShipName { get; set; }
@@ -136,7 +152,7 @@ namespace Assignment4
         public string ShipPostalCode { get; set; }
         public string ShipCountry { get; set; }
 
-        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+        public ICollection<OrderDetail> OrderDetails { get; set; }
     }
 
     public class OrderDetail
@@ -165,6 +181,8 @@ namespace Assignment4
         public Category Category { get; set; }
         [NotMapped]
         public string CategoryName { get; set; }
+        [NotMapped]
+        public string ProductName => Name;
     }
 
     public class Category
